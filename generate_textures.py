@@ -1,15 +1,9 @@
 #!/usr/bin/env python3
-"""Generate Armor HUD's textures: the toughness icon, and the mod menu icon.
+"""Generate Armor HUD's toughness icon. The mod menu icon is generate_icon.py's.
 
 The toughness icon is vanilla's armor icon, read out of the cached client jar, recoloured
 in netherite's tones: the same chestplate, so it reads as armor, in the material that made
 toughness matter.
-
-The mod menu icon is the pieces the HUD draws: four pieces of armor, each the game's own
-item texture over its durability bar in the inventory's green-to-red, from whole down to one
-hit from breaking. Two by two rather than stacked, since a stack of four does not fit the
-icon's height at a size that still reads; each item is drawn at three times, so the four fill
-the tile the way the rest of the suite's icons do.
 
 Pure stdlib PNG reader and writer (zlib + struct), no Pillow, deterministic:
 re-running produces identical bytes. Nearest neighbour throughout, never smoothed.
@@ -17,7 +11,6 @@ re-running produces identical bytes. Nearest neighbour throughout, never smoothe
 Usage: python3 generate_textures.py
 """
 
-import colorsys
 import glob
 import os
 import struct
@@ -27,7 +20,6 @@ import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(HERE, "src/client/resources/assets/armor-hud-justfatlard")
-OUT = os.path.join(ASSETS, "icon.png")
 TOUGHNESS_OUT = os.path.join(ASSETS, "textures/gui/sprites/hud/toughness.png")
 
 # armor_full's three greys, light to dark, onto netherite's
@@ -36,33 +28,6 @@ NETHERITE = {
     (0xB8, 0xB9, 0xC4): (0x5E, 0x53, 0x58),
     (0x69, 0x6A, 0x70): (0x3A, 0x32, 0x36),
 }
-
-CANVAS = 128                     # the size the rest of the suite uses
-SCALE = 3                        # each item pixel, and each bar pixel
-
-BACKGROUND = (0x1D, 0x1F, 0x27, 255)
-TRACK = (0, 0, 0, 255)
-
-# (item texture, durability left)
-PIECES = [
-    ("diamond_helmet", 1.0),
-    ("iron_chestplate", 0.8),
-    ("netherite_leggings", 0.45),
-    ("golden_boots", 0.08),
-]
-
-ITEM = 16
-BAR_HEIGHT = 2
-BAR_OFFSET = 15                  # under the item, over its blank bottom row, as the HUD has it
-CELL_X = (10, 70)                # head and chest above, legs and feet below
-CELL_Y = (5, 66)
-
-
-def durability_colour(left):
-    """ItemStack.getBarColor: hue from red at nothing left to green at whole."""
-    r, g, b = colorsys.hsv_to_rgb(max(0.0, left) / 3.0, 1.0, 1.0)
-    return (int(r * 255), int(g * 255), int(b * 255), 255)
-
 
 def client_jar():
     jars = sorted(glob.glob(os.path.expanduser(
@@ -141,12 +106,6 @@ def read_png(data):
     return out
 
 
-def rect(canvas, x0, y0, x1, y1, colour):
-    for y in range(y0, y1):
-        for x in range(x0, x1):
-            canvas[y][x] = colour
-
-
 def toughness():
     with zipfile.ZipFile(client_jar()) as jar:
         armor = read_png(jar.read("assets/minecraft/textures/gui/sprites/hud/armor_full.png"))
@@ -158,25 +117,6 @@ def toughness():
             line.append(rgb + (px[3],) if rgb and px[3] else px)
         out.append(line)
     return out
-
-
-def build():
-    canvas = [[BACKGROUND] * CANVAS for _ in range(CANVAS)]
-    with zipfile.ZipFile(client_jar()) as jar:
-        for i, (name, left) in enumerate(PIECES):
-            x, y = CELL_X[i % 2], CELL_Y[i // 2]
-            item = read_png(jar.read("assets/minecraft/textures/item/%s.png" % name))
-            for row in range(ITEM):
-                for col in range(ITEM):
-                    if item[row][col][3]:
-                        rect(canvas, x + col * SCALE, y + row * SCALE,
-                             x + (col + 1) * SCALE, y + (row + 1) * SCALE, item[row][col])
-            bar_top = y + BAR_OFFSET * SCALE
-            bar_bottom = bar_top + BAR_HEIGHT * SCALE
-            rect(canvas, x, bar_top, x + ITEM * SCALE, bar_bottom, TRACK)
-            filled = max(1, round(left * ITEM)) * SCALE
-            rect(canvas, x, bar_top, x + filled, bar_bottom, durability_colour(left))
-    return canvas
 
 
 def write_png(path, rows):
@@ -198,4 +138,3 @@ def write_png(path, rows):
 
 if __name__ == "__main__":
     write_png(TOUGHNESS_OUT, toughness())
-    write_png(OUT, build())
