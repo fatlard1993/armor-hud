@@ -8,6 +8,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"fabric-client-gametest": [
+			"justfatlard.armor_hud.gametest.SmokeTest",
 			"justfatlard.armor_hud.gametest.Showcase"
 		]
 	},
