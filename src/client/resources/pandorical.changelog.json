@@ -4,6 +4,9 @@
     "Client-side only. Nothing needs to be installed on the server."
   ],
   "versions": {
+    "1.0.4": [
+      "A mod menu icon: the corner of the hud it draws, the worn pieces stacked beside the hotbar over their durability bars, green down to a red pair of boots, with the protection bar and armor number over the hearts."
+    ],
     "1.0.3": [
       "Describes itself in one short line of what it adds."
     ],
