@@ -1,5 +1,6 @@
 package justfatlard.armor_hud.gametest;
 
+import justfatlard.pandorical.gametest.Pictures;
 import net.fabricmc.fabric.api.client.gametest.v1.FabricClientGameTest;
 import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
@@ -22,6 +23,8 @@ public final class Showcase implements FabricClientGameTest {
 		if (!FabricLoader.getInstance().isModLoaded("armor-hud-justfatlard")) {
 			throw new AssertionError("armor-hud-justfatlard is not loaded: the test is testing nothing");
 		}
+		// Only a picture comes of this, so without -Ppictures its world is not built at all.
+		if (!Pictures.wanted()) return;
 
 		try (TestSingleplayerContext world = context.worldBuilder().create()) {
 			TestServerContext server = world.getServer();
