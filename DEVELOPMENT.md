@@ -80,6 +80,6 @@ The frames land in `build/run/clientGameTest/screenshots`. The README's pictures
 them, 760 by 260 from the bottom edge, 660 left of centre: `armor-row.png` of `mixed-set.png`,
 `armor-hit.png` of `hit.png`, `armor-netherite.png` of `netherite.png`.
 
-`generate_textures.py` draws the toughness icon (vanilla's armor icon in netherite's tones) and the
-mod menu icon, both from the game's own textures read out of the client jar Loom caches, so it
-needs one build first.
+`generate_textures.py` draws the toughness icon (vanilla's armor icon in netherite's tones), and
+`generate_icon.py` the mod menu icon, the corner of the HUD with the toughness icon in it. Both
+read the game's own textures out of the client jar Loom caches, so they need one build first.
