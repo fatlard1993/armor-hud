@@ -5,7 +5,6 @@ import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
@@ -16,6 +15,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 
+import net.minecraft.client.gui.GuiPipeline;
 /**
  * Your armor, in two places. Above the hearts, where vanilla's row was: armor points, toughness,
  * and a bar over the hearts showing how many of them a hit would cost. Beside the hotbar on the
@@ -87,11 +87,12 @@ public final class ArmorElement implements HudElement {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics, DeltaTracker delta) {
+	public void extractRenderState(GuiGraphicsExtractor graphics) {
+		DeltaTracker delta = graphics.deltaTracker();
 		Minecraft mc = Minecraft.getInstance();
 		ArmorConfig config = ArmorConfig.get();
 		if (!config.enabled || !(mc.getCameraEntity() instanceof Player player)) {
-			vanilla.extractRenderState(graphics, delta);
+			vanilla.extractRenderState(graphics);
 			return;
 		}
 
@@ -157,9 +158,9 @@ public final class ArmorElement implements HudElement {
 			if (sinceBreak < ArmorWatch.BREAK_TICKS) {
 				// Broken: the outline comes in red and pales back to the ordinary one.
 				int tint = ARGB.srgbLerp(sinceBreak / ArmorWatch.BREAK_TICKS, BROKEN_TINT, EMPTY_SLOT_TINT);
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT[slot], x, y, ICON, ICON, tint);
+				graphics.blitSprite(GuiPipeline.TEXTURED, EMPTY_SLOT[slot], x, y, ICON, ICON, tint);
 			} else if (outlineWhenEmpty) {
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, EMPTY_SLOT[slot], x, y, ICON, ICON, EMPTY_SLOT_TINT);
+				graphics.blitSprite(GuiPipeline.TEXTURED, EMPTY_SLOT[slot], x, y, ICON, ICON, EMPTY_SLOT_TINT);
 			}
 			return;
 		}
@@ -254,7 +255,7 @@ public final class ArmorElement implements HudElement {
 
 	/** The icon, then its value; returns where the value ends. */
 	private static int iconAndValue(GuiGraphicsExtractor graphics, Font font, Identifier icon, String value, int x, int y) {
-		graphics.blitSprite(RenderPipelines.GUI_TEXTURED, icon, x, y, 9, 9);
+		graphics.blitSprite(GuiPipeline.TEXTURED, icon, x, y, 9, 9);
 		graphics.text(font, value, x + 10, y + 1, 0xFFFFFFFF, true);
 		return x + 10 + font.width(value);
 	}

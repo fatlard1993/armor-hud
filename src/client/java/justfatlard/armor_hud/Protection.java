@@ -1,7 +1,6 @@
 package justfatlard.armor_hud;
 
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -34,8 +33,8 @@ public record Protection(int armor, float toughness, int protectionLevels) {
 
 	/** The share of a hit of this size that never reaches your hearts, 0 to 1. */
 	public float blocked(float damage) {
-		float byArmor = Mth.clamp(armor - damage / (2F + toughness / 4F), armor * 0.2F, 20F) / 25F;
-		float byEnchantment = Mth.clamp(protectionLevels, 0, 20) / 25F;
+		float byArmor = Math.clamp(armor - damage / (2F + toughness / 4F), armor * 0.2F, 20F) / 25F;
+		float byEnchantment = Math.clamp(protectionLevels, 0, 20) / 25F;
 		return 1F - (1F - byArmor) * (1F - byEnchantment);
 	}
 
