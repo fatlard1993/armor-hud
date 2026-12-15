@@ -4,8 +4,6 @@ Vanilla's armor bar is ten chestplates that tell you one number. This one tells 
 
 ![A trimmed diamond helmet, a dyed leather chestplate, worn netherite leggings and iron boots nearly broken, stacked beside the hotbar over their durability bars with a shield beside the boots; above the hearts, 14 armor and 5 toughness, and a bar keeping three of ten hearts from a heavy hit](armor-row.png)
 
-Client-side only. Nothing needs to be installed on the server. Needs Fabric API; Pandorical (15.0.0 or later) is optional, and puts the settings in its mod menu.
-
 ## Beside the hotbar
 
 Your armor, as itself: the helmet, chestplate, leggings and boots you are wearing, stacked head to foot to the left of the hotbar. The icons are the real items, so a dyed chestplate is its dye, a trim shows its pattern, and an enchanted piece shimmers.
@@ -53,6 +51,10 @@ Every setting is also in Pandorical's mod menu, under Armor HUD, when Pandorical
 `enabled: false` brings back vanilla's row. `showProtection` is the row above the hearts. `shieldWithArmor: false` leaves a shield in vanilla's offhand slot. `showEmptySlots: false` drops the outlines of empty slots. `lowDurabilityPercent` is how much durability a piece has left, in percent, when its bar starts to flash; 0 turns the flashing off.
 
 Delete the file to get the defaults back.
+
+## Installing
+
+Client-side only. Nothing needs to be installed on the server. Needs Fabric API; Pandorical (15.0.0 or later) is optional, and puts the settings in its mod menu.
 
 ## Development
 

@@ -1,7 +1,6 @@
 {
   "overview": [
-    "Your armor beside the hotbar, as the pieces themselves: helmet over chestplate over leggings over boots, each over its durability bar.",
-    "Client-side only. Nothing needs to be installed on the server."
+    "Vanilla's armor bar is ten chestplates that tell you one number. This one shows each piece you wear over its durability bar, and how many hearts a heavy hit would leave you."
   ],
   "versions": {
     "1.0.6": [
