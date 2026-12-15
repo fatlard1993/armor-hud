@@ -32,7 +32,9 @@ Protection enchantments are counted too, four percent a level of whatever gets p
 
 It all shows whenever vanilla's armor would: not in creative, not with the HUD hidden, and not while you wear nothing.
 
-## Config
+## Setting it up
+
+### Config
 
 Every setting is also in Pandorical's mod menu, under Armor HUD, when Pandorical is installed: a change there is written to the file, and a change to the file shows up there.
 
@@ -52,18 +54,18 @@ Every setting is also in Pandorical's mod menu, under Armor HUD, when Pandorical
 
 Delete the file to get the defaults back.
 
-## Works With Other Mods
+### Works with other mods
 
 Detail Armor Bar Reconstructed and Armor Chroma redraw the armor bar too. Each is listed as a conflict in this mod's manifest, so the loader says so at startup.
 
-## Installing
+### Installing
 
 Client-side only. Nothing needs to be installed on the server. Needs Fabric API; Pandorical (15.0.0 or later) is optional, and puts the settings in its mod menu.
 
-## Development
+### Development
 
 Building is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
