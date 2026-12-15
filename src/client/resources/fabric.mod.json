@@ -27,6 +27,10 @@
     "minecraft": "${minecraftDependency}",
     "java": ">=25"
   },
+  "conflicts": {
+    "detailabreconst": "*",
+    "armorchroma": "*"
+  },
   "breaks": {
     "pandorical": "<15.0.0"
   },
