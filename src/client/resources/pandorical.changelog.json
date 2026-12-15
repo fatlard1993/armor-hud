@@ -9,12 +9,6 @@
     "1.0.5": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
-    "1.0.4": [
-      "A mod menu icon: the corner of the hud it draws, the worn pieces stacked beside the hotbar over their durability bars, green down to a red pair of boots, with the protection bar and armor number over the hearts."
-    ],
-    "1.0.3": [
-      "Describes itself in one short line of what it adds."
-    ],
     "1.0.2": [
       "The armor hud builds its numbers only when they change, not on every frame."
     ],
