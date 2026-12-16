@@ -4,6 +4,9 @@
     "Vanilla's armor bar is ten chestplates that tell you one number. This one shows each piece you wear over its durability bar, and how many hearts a heavy hit would leave you."
   ],
   "versions": {
+    "1.0.7": [
+      "Names the mods that do the same job as conflicts, so the loader says so at startup, and the readme says why."
+    ],
     "1.0.5": [
       "Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin."
     ],
