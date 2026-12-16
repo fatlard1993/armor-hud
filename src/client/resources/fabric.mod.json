@@ -8,7 +8,8 @@
     "justfatlard"
   ],
   "contact": {
-    "sources": "https://github.com/fatlard1993/armor-hud"
+    "sources": "https://github.com/fatlard1993/armor-hud",
+    "issues": "https://github.com/fatlard1993/armor-hud/issues"
   },
   "license": "MIT",
   "icon": "assets/armor-hud-justfatlard/icon.png",
