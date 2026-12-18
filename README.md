@@ -1,5 +1,7 @@
 # Armor HUD
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/armor-hud"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Vanilla's armor bar is ten chestplates that tell you one number. This one tells you what you are wearing, and what it actually does when you get hit.
 
 ![A trimmed diamond helmet, a dyed leather chestplate, worn netherite leggings and iron boots nearly broken, stacked beside the hotbar over their durability bars with a shield beside the boots; above the hearts, 14 armor and 5 toughness, and a bar keeping three of ten hearts from a heavy hit](armor-row.png)
