@@ -4,7 +4,7 @@
 
 Vanilla's armor bar is ten chestplates that tell you one number. This one tells you what you are wearing, and what it actually does when you get hit.
 
-![A trimmed diamond helmet, a dyed leather chestplate, worn netherite leggings and iron boots nearly broken, stacked beside the hotbar over their durability bars with a shield beside the boots; above the hearts, 14 armor and 5 toughness, and a bar keeping three of ten hearts from a heavy hit](armor-row.png)
+![A trimmed diamond helmet, a dyed leather chestplate, worn netherite leggings and iron boots nearly broken, stacked beside the hotbar over their durability bars with a shield beside the boots; above the hearts, 14 armor and 5 toughness, and a bar keeping three of ten hearts from a heavy hit](screenshots/armor-row.jpg)
 
 ## Beside the hotbar
 
@@ -14,7 +14,7 @@ Under each icon is the durability bar you know from the inventory: green when th
 
 When a piece takes a hit, its icon shakes and its bar flashes white. When one breaks, its empty slot flashes red.
 
-![Mid-hit: every bar flashing white, and the boots' empty slot outlined in red where they just broke](armor-hit.png)
+![Mid-hit: every bar flashing white, and the boots' empty slot outlined in red where they just broke](screenshots/armor-hit.jpg)
 
 An empty slot shows the inventory's faint outline for it, so a missing helmet looks missing. An elytra gets a bar like any chestplate, even though it gives no armor, because its durability is the one you most need to watch.
 
@@ -28,7 +28,7 @@ The bar is ten hearts long, notched at every heart, and it answers one question:
 
 The numbers at the end say the same thing exactly, like `56-31%`: the share of a light hit your armor stops, then the share of that full-health-bar hit. Full iron reads `60-20%`, full netherite `80-64%`.
 
-![Full netherite with Protection IV: 20 armor, 12 toughness, 93-87%, and a bar that keeps nearly all ten hearts](armor-netherite.png)
+![Full netherite with Protection IV: 20 armor, 12 toughness, 93-87%, and a bar that keeps nearly all ten hearts](screenshots/armor-netherite.jpg)
 
 Protection enchantments are counted too, four percent a level of whatever gets past the armor. Fire, blast and projectile protection are not: each only guards against one kind of hit, so no single number can carry them. Neither is the Resistance effect, which already has its own icon.
 

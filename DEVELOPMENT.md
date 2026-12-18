@@ -73,12 +73,13 @@ catch them: it steps the game a tick at a time, and a frame-timed animation woul
 or never started, by the time the screenshot was taken.
 
 ```sh
-xvfb-run -a -s "-screen 0 1920x1080x24" ./gradlew runClientGameTest
+xvfb-run -a -s "-screen 0 2048x1152x24" ./gradlew runClientGameTest -Ppictures
 ```
 
-The frames land in `build/run/clientGameTest/screenshots`. The README's pictures are crops of
-them, 760 by 260 from the bottom edge, 660 left of centre: `armor-row.png` of `mixed-set.png`,
-`armor-hit.png` of `hit.png`, `armor-netherite.png` of `netherite.png`.
+The frames land in `build/run/clientGameTest/screenshots`. The README's pictures, in `screenshots/`,
+are crops of them, 760 by 260 from the bottom edge, 660 left of centre, encoded by `mc-shots`:
+`armor-row.jpg` of `mixed-set.png`, `armor-hit.jpg` of `hit.png`, `armor-netherite.jpg` of
+`netherite.png`.
 
 `generate_textures.py` draws the toughness icon (vanilla's armor icon in netherite's tones), and
 `generate_icon.py` the mod menu icon, the corner of the HUD with the toughness icon in it. Both
