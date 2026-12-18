@@ -14,7 +14,7 @@ import net.minecraft.world.entity.player.ChatVisiblity;
  * worn, nearly broken - the same set mid-hit, then an elytra with a gap where the helmet goes, then full netherite with
  * Protection IV, where toughness and the enchantment carry the heavy-hit share up near the light one.
  *
- * <p>Run it under xvfb-run; the frames land in build/run/clientGameTest/screenshots.
+ * <p>Run it under xvfb-run; the frames land in build/run/clientGameTest/screenshots, and stay there.
  */
 public final class Showcase implements FabricClientGameTest {
 
@@ -48,7 +48,7 @@ public final class Showcase implements FabricClientGameTest {
 			server.runCommand("item replace entity @a weapon.offhand with minecraft:shield");
 			server.runCommand("item replace entity @a hotbar.0 with minecraft:diamond_sword");
 			context.waitTicks(100);
-			shoot(context, "mixed-set");
+			shoot(context, "armor-row");
 
 			// A hit, caught mid-shake: every piece loses a chunk, and the boots, one point from
 			// gone, break. Resistance soaks the hearts but armor wears before it is applied.
@@ -56,7 +56,7 @@ public final class Showcase implements FabricClientGameTest {
 			context.waitTicks(5);
 			server.runCommand("damage @p 30 minecraft:mob_attack");
 			context.waitTicks(3);
-			shoot(context, "hit");
+			shoot(context, "armor-hit");
 			context.waitTicks(40);
 
 			// Something other than a shield in the offhand keeps vanilla's slot.
@@ -88,7 +88,7 @@ public final class Showcase implements FabricClientGameTest {
 					+ "[enchantments={\"minecraft:protection\":4}]");
 			}
 			context.waitTicks(20);
-			shoot(context, "netherite");
+			shoot(context, "armor-netherite");
 		}
 		// Closing a world still coming out of a pause deadlocks the harness's own tick lock.
 		context.waitTicks(10);
