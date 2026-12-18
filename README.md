@@ -6,33 +6,18 @@ Vanilla's armor bar is ten chestplates that tell you one number. This one tells 
 
 ![A trimmed diamond helmet, a dyed leather chestplate, worn netherite leggings and iron boots nearly broken, stacked beside the hotbar over their durability bars with a shield beside the boots; above the hearts, 14 armor and 5 toughness, and a bar keeping three of ten hearts from a heavy hit](screenshots/armor-row.jpg)
 
-## Beside the hotbar
+## What it shows
 
-Your armor, as itself: the helmet, chestplate, leggings and boots you are wearing, stacked head to foot to the left of the hotbar. The icons are the real items, so a dyed chestplate is its dye, a trim shows its pattern, and an enchanted piece shimmers.
-
-Under each icon is the durability bar you know from the inventory: green when the piece is whole, through yellow, to red. When a piece gets low, the empty part of its bar flashes, so you hear about your boots before they break rather than after. A piece that never wears, like a carved pumpkin, is a full green bar.
-
-When a piece takes a hit, its icon shakes and its bar flashes white. When one breaks, its empty slot flashes red.
-
-![Mid-hit: every bar flashing white, and the boots' empty slot outlined in red where they just broke](screenshots/armor-hit.jpg)
-
-An empty slot shows the inventory's faint outline for it, so a missing helmet looks missing. An elytra gets a bar like any chestplate, even though it gives no armor, because its durability is the one you most need to watch.
-
-A shield in your offhand joins them, beside your boots, with its own durability bar: it wears in a fight like armor does, so it is watched like armor. Vanilla's offhand slot goes away while it does, and the stack closes up against the hotbar. An empty offhand shows the shield's outline there instead, so the stack never leaves a gap. Anything else in your offhand keeps vanilla's slot, and the stack sits beside it.
-
-## Above the hearts
-
-Where vanilla's row of chestplates was: your armor points, your toughness, and a bar laid over your hearts that shows what they are worth.
-
-The bar is ten hearts long, notched at every heart, and it answers one question: take a hit that would empty a full health bar, and how many hearts do you keep? The solid part is those hearts. Past it, a paler run is the extra you keep from light hits, because armor stops a bigger share of a smaller hit. Toughness is what makes the solid part catch up to the pale one: with no toughness a big hit punches through most of your armor, and with plenty it barely dents it.
-
-The numbers at the end say the same thing exactly, like `56-31%`: the share of a light hit your armor stops, then the share of that full-health-bar hit. Full iron reads `60-20%`, full netherite `80-64%`.
-
-![Full netherite with Protection IV: 20 armor, 12 toughness, 93-87%, and a bar that keeps nearly all ten hearts](screenshots/armor-netherite.jpg)
-
-Protection enchantments are counted too, four percent a level of whatever gets past the armor. Fire, blast and projectile protection are not: each only guards against one kind of hit, so no single number can carry them. Neither is the Resistance effect, which already has its own icon.
+- **Beside the hotbar**: the helmet, chestplate, leggings and boots you are wearing, stacked head to foot to the left of the hotbar, each over its durability bar. When a piece gets low, the empty part of its bar flashes. A shield in your offhand joins them.
+- **Above the hearts**: your armor points, your toughness, and a bar laid over your hearts that shows what they are worth. Full iron reads `60-20%`, full netherite `80-64%`.
 
 It all shows whenever vanilla's armor would: not in creative, not with the HUD hidden, and not while you wear nothing.
+
+## Learn more
+
+- [Beside the hotbar](docs/hotbar.md): the armor icons, their durability bars and how they flash, empty slots, the elytra, and the shield.
+- [Above the hearts](docs/hearts.md): what the bar over your hearts measures, how to read its numbers, and what Protection adds.
+- [Config](docs/config.md): `config/armor-hud.json` and what each setting does.
 
 ## Setting it up
 
@@ -41,20 +26,6 @@ It all shows whenever vanilla's armor would: not in creative, not with the HUD h
 Every setting is also in Pandorical's mod menu, under Armor HUD, when Pandorical is installed: a change there is written to the file, and a change to the file shows up there.
 
 `config/armor-hud.json`, written out in full on first run and re-read about once a second, so you can leave the game running while you change it.
-
-```json
-{
-  "enabled": true,
-  "showProtection": true,
-  "shieldWithArmor": true,
-  "showEmptySlots": true,
-  "lowDurabilityPercent": 10
-}
-```
-
-`enabled: false` brings back vanilla's row. `showProtection` is the row above the hearts. `shieldWithArmor: false` leaves a shield in vanilla's offhand slot. `showEmptySlots: false` drops the outlines of empty slots. `lowDurabilityPercent` is how much durability a piece has left, in percent, when its bar starts to flash; 0 turns the flashing off.
-
-Delete the file to get the defaults back.
 
 ### Works with other mods
 
